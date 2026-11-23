@@ -186,6 +186,14 @@ class HailbellPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityA
                 Hailbell.trackScreen(call.argument<String>("name") ?: "")
                 result.success(null)
             }
+            "log" -> {
+                Hailbell.log(call.argument<String>("message") ?: "")
+                result.success(null)
+            }
+            "logRequest" -> {
+                Hailbell.logRequest(call.argument<String>("method") ?: "GET", call.argument<String>("url") ?: "", call.argument<Int>("status") ?: 0)
+                result.success(null)
+            }
             "reportBug" -> {
                 val activity = currentActivity ?: return result.error("no_activity", "The app has no activity on screen.", null)
                 Hailbell.reportBug(activity)

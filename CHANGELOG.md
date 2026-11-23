@@ -1,3 +1,10 @@
+## 1.1.0
+
+- Bug reports carry the app's log and failed requests. `Hailbell.log('…')` keeps the last 50 lines and `Hailbell.logRequest(method:, url:, status:)` the last 10 failed requests (no answer, or status 400 and up), in memory on the device, sent only with a bug report the user sends. Query strings and secret-looking parts of addresses, passwords, tokens and keys are removed on the device. No bodies or headers.
+- The chat shows a "Send a bug report" button when the team or the support AI asks for a report. It opens the report screen without a screenshot of the chat, and the user can add one from their photos.
+- The report screen says the log and failed connections are sent too.
+- Native SDKs: iOS 1.2.0, Android 1.2.0.
+
 ## 1.0.4
 
 - Reply to one message: swipe a message to the right (or long-press and pick Reply) to answer it. The reply shows a quote of that message, and tapping the quote scrolls to the original. Messages from the team that quote one of the user's messages show the quote too. Nothing to set up.

@@ -128,6 +128,18 @@ class Hailbell {
   /// report, so you can see how they got there. Nothing else is done with them.
   static Future<void> trackScreen(String name) => _call('trackScreen', {'name': name});
 
+  /// Keeps a line from your app's own logging, such as `Restore tapped`. The last 50 lines stay in
+  /// memory on the device and go out only with a bug report the user chooses to send. Passwords,
+  /// tokens, API keys and Bearer values become `[redacted]`, and addresses lose their query strings.
+  static Future<void> log(String message) => _call('log', {'message': message});
+
+  /// Notes a network request your app made, so a bug report shows the ones that failed. Only
+  /// failures are kept (status 0 for no answer, or 400 and up), the last 10, on the device. Never the
+  /// body or headers: the method, the address without its query string (secret-looking parts become
+  /// `:redacted`), the status and the time.
+  static Future<void> logRequest({required String method, required String url, required int status}) =>
+      _call('logRequest', {'method': method, 'url': url, 'status': status});
+
   /// Opens the bug report screen, for a "Report a problem" button. It takes a screenshot of the
   /// current screen first, which the user can mark up or remove before sending. The report lands in
   /// their chat, tagged as a bug report, with the app version, device, OS, locale and last screens.

@@ -28,7 +28,7 @@ or in `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  hailbell: ^1.0.0
+  hailbell: ^1.1.0
 ```
 
 The package is [hailbell on pub.dev](https://pub.dev/packages/hailbell). Its source is https://github.com/vidursaini/hailbell-flutter.
@@ -132,6 +132,27 @@ The plugin presents the chat; your app decides where people tap to open it. Thes
 4. **A "Need help?" bar** above the tab bar for free users, 24 hours after they first close a paywall. Most people who buy do so at the first paywall or within minutes of closing it, so waiting a day keeps buyers out of the chat. Check your own paywall data before picking the delay.
 
 The chat opens as a full-height sheet over the app: a native sheet on iOS, and on Android its own activity that you drag down or close with back. `Hailbell.darkMode = true` keeps the chat dark for an always-dark app; the default follows the phone.
+
+### Bug reports (optional)
+
+Off by default. A report lands in the customer's chat, tagged as a bug report, with a screenshot they can mark up or remove, their description, the app version and build, device, OS, locale and the last 10 screens you named.
+
+```dart
+Hailbell.shakeToReport = true;          // a shake opens the report screen
+Hailbell.trackScreen('Settings');       // call as each screen appears
+Hailbell.reportBug();                   // from a "Report a problem" row
+
+// 1.1.0 and later: what the app was doing
+Hailbell.log('Restore tapped');
+final res = await http.post(url, body: body);
+if (res.statusCode >= 400) {
+  Hailbell.logRequest(method: 'POST', url: url.toString(), status: res.statusCode);
+}
+```
+
+Both log calls are opt-in: the plugin doesn't read the console or watch your HTTP client by itself. The SDK keeps the last 50 log lines and the last 10 failed requests (status 400 or more, or no answer) in memory on the phone, and sends them only with a report the user chooses to send. A request keeps its method, address, status code and time, never bodies or headers. Before anything leaves the phone, addresses lose their query strings and secret-looking parts (emails, tokens, keys, long ids, JWTs, phone numbers) become `:redacted`, and passwords, tokens, API keys and Bearer values in log lines become `[redacted]`; Hailbell's server does it again. The dashboard shows them under the report, and the customer's own chat doesn't.
+
+Your team can also ask for a report: **Ask for bug report** in the dashboard, `!bugreport` in Discord or Telegram, or **Ask for a bug report** in Slack. The AI adds the same request to its reply when a customer describes a bug. The customer gets a **Send a bug report** button that opens the report screen, where they can add a screenshot from their photos.
 
 ## 5. Signed-in users (optional)
 

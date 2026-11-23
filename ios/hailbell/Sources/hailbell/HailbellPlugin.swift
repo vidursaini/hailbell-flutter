@@ -89,6 +89,12 @@ public final class HailbellPlugin: NSObject, FlutterPlugin, FlutterStreamHandler
         case "trackScreen":
             Hailbell.trackScreen(args.string("name") ?? "")
             result(nil)
+        case "log":
+            Hailbell.log(args.string("message") ?? "")
+            result(nil)
+        case "logRequest":
+            Hailbell.logRequest(method: args.string("method") ?? "GET", url: args.string("url") ?? "", status: (args.raw["status"] as? NSNumber)?.intValue ?? 0)
+            result(nil)
         case "reportBug":
             Hailbell.reportBug()
             result(nil)

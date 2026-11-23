@@ -43,6 +43,11 @@ The step-by-step setup, including push with `firebase_messaging`, is in [GUIDE.m
 | `Hailbell.darkMode` | `null` (default) follows the phone. Set `true` for an always-dark app. |
 | `Hailbell.asksForNotifications` | Default `true`: after the first message, the chat offers to turn on notifications if they're off. |
 | `Hailbell.setTeamPhoto(bytes)` | Deprecated: set the photo in the dashboard. A bundled photo shows only until the chat hears from Hailbell, and never once the dashboard signs replies as the team, turns photos off or sets a photo for this app. |
+| `Hailbell.shakeToReport` | Default `false`. When `true`, shaking the phone opens the bug report screen. |
+| `Hailbell.trackScreen(name)` | Notes the screen the user is on. A bug report carries the last 10. |
+| `Hailbell.reportBug()` | Opens the bug report screen, for a "Report a problem" button. |
+| `Hailbell.log(line)` | 1.1.0. Keeps a line for the next bug report. The last 50 stay in memory on the phone. |
+| `Hailbell.logRequest(method:, url:, status:)` | 1.1.0. Records a failed request (status 400 or more, or no answer). A bug report carries the last 10: method, address, status and time, never bodies or headers. |
 | `Hailbell.reset()` | On sign-out: clears the identity and the cached chat. |
 | `Hailbell.deleteData()` | Deletes the user's chat, images and details from Hailbell. Throws a `HailbellException` if the server can't be reached. |
 
@@ -70,7 +75,7 @@ or in `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  hailbell: ^1.0.0
+  hailbell: ^1.1.0
 ```
 
 ## How it's built

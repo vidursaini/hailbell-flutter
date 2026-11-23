@@ -162,6 +162,10 @@ void main() {
       await pumpEventQueue();
       expect(Hailbell.shakeToReport, true);
       expect(argsOf('trackScreen'), {'name': 'Settings'});
+      await Hailbell.log('Restore tapped');
+      await Hailbell.logRequest(method: 'POST', url: 'https://api.example.com/v1/receipt', status: 422);
+      expect(argsOf('log'), {'message': 'Restore tapped'});
+      expect(argsOf('logRequest'), {'method': 'POST', 'url': 'https://api.example.com/v1/receipt', 'status': 422});
       expect(argsOf('setShakeToReport'), {'value': true});
     });
 
