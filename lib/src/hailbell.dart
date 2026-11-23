@@ -179,7 +179,7 @@ class Hailbell {
   /// `onTokenRefresh`). On iOS, Hailbell sends through APNs directly: the plugin picks up the APNs
   /// token by itself. If you pass one, pass the APNs token (`getAPNSToken()`), never the FCM token.
   static Future<void> setPushToken(String token) {
-    if (defaultTargetPlatform == TargetPlatform.iOS && !_apnsToken.hasMatch(token)) {
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS && !_apnsToken.hasMatch(token)) {
       throw ArgumentError.value(
         token,
         'token',

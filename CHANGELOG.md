@@ -1,3 +1,9 @@
+## 1.1.1
+
+- Flutter web. The plugin now runs on the web too: `Hailbell.configure` loads Hailbell's web widget (without its round chat button), and `open`, `identify` (identity token or `firebaseIdToken`), `setMetadata`, `track`, `unreadCount`, `unreadCountStream`, `onPaywall`, `darkMode`, `reset` and `deleteData` work with the same Dart code. Pass the app's Web platform App ID when `kIsWeb` is true. Push, bug report and other phone-only calls (including `log` and `logRequest`) do nothing in the browser, and `requestPermission`, `canNotify` and `handleNotification` return false, so shared code needs no checks. Desktop isn't supported.
+- `setPushToken` no longer rejects tokens on the web when the browser runs on an iPhone.
+- Native SDKs: iOS 1.2.0, Android 1.2.0.
+
 ## 1.1.0
 
 - Bug reports carry the app's log and failed requests. `Hailbell.log('…')` keeps the last 50 lines and `Hailbell.logRequest(method:, url:, status:)` the last 10 failed requests (no answer, or status 400 and up), in memory on the device, sent only with a bug report the user sends. Query strings and secret-looking parts of addresses, passwords, tokens and keys are removed on the device. No bodies or headers.

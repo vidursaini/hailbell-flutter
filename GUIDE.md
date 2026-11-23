@@ -1,6 +1,6 @@
 # Adding Hailbell to a Flutter app
 
-This guide takes a Flutter app to a live support chat with push replies, offers and the usual entry points, on iOS and Android. The plugin wraps Hailbell's native SDKs: the chat your customers see is the same native screen as in Swift and Kotlin apps, with ticks, typing, photos, review and offer cards. You write Dart; nothing in the chat is rebuilt in Flutter.
+This guide takes a Flutter app to a live support chat with push replies, offers and the usual entry points, on iOS and Android, and on Flutter web if your app ships there too. On phones the plugin wraps Hailbell's native SDKs: the chat your customers see is the same native screen as in Swift and Kotlin apps, with ticks, typing, photos, review and offer cards. On the web it loads Hailbell's web widget (step 11). You write Dart; nothing in the chat is rebuilt in Flutter.
 
 The API reference is in [README.md](README.md). The dashboard, Discord, Telegram, AI replies and purchases work the same as for native apps; [hailbell.com/docs](https://hailbell.com/docs) explains how replies and offers flow.
 
@@ -28,7 +28,7 @@ or in `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  hailbell: ^1.1.0
+  hailbell: ^1.1.1
 ```
 
 The package is [hailbell on pub.dev](https://pub.dev/packages/hailbell). Its source is https://github.com/vidursaini/hailbell-flutter.
@@ -48,15 +48,17 @@ The plugin carries the native SDKs inside it. On Android that brings Compose, Ok
 Keep every Hailbell call in one place, so the app can turn the chat off by emptying the App IDs:
 
 ```dart
-import 'dart:io';
-
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:hailbell/hailbell.dart';
 
 class HailbellSupport {
   static const _iosAppId = 'app_XXXXXXXX';
   static const _androidAppId = 'app_YYYYYYYY';
-  static String get _appId => Platform.isIOS ? _iosAppId : _androidAppId;
+  static const _webAppId = '';   // the Web platform's App ID, if the app also ships to the web (step 11)
+  static String get _appId => kIsWeb
+      ? _webAppId
+      : (defaultTargetPlatform == TargetPlatform.iOS ? _iosAppId : _androidAppId);
   static bool get isEnabled => _appId.isNotEmpty;
 
   static Future<void> configure() async {
@@ -385,3 +387,20 @@ Your privacy policy should mention customer support messages and name the AI pro
 - [ ] App Privacy and Data safety updated
 
 The native SDKs ship inside the plugin, so a Hailbell update reaches customers when you update the package and release the app. Server changes reach them right away.
+
+## 11. Flutter web (optional)
+
+If the same Flutter app also ships to the web, the plugin works there from version 1.1.1, with the same Dart calls. It adds Hailbell's web widget (`https://api.hailbell.com/widget.js`) to the page, without the widget's round chat button, so your own entry points open it with `Hailbell.open()`.
+
+1. In the dashboard, add a **Web** platform to the app (**Add Web** under **Platforms**) and put its App ID in `_webAppId` above. Use `kIsWeb` and `defaultTargetPlatform` to pick the App ID, not `dart:io`'s `Platform`, which doesn't exist on the web.
+2. Sign people in the same way as on the phone (step 5). With the same identity token or Firebase account, the dashboard has one user id for the phone and the browser, with their purchases and offers.
+3. If your web app sets a Content Security Policy, allow `https://api.hailbell.com` in `script-src`, `style-src` and `connect-src`, and `wss://api.hailbell.com` in `connect-src`.
+
+What changes on the web:
+
+- The chat is the web widget's panel, styled by the app's **Chat design**, instead of the native screen.
+- `configure` returns at once and the widget loads in the background. Calls made before it has loaded wait for it. If it can't load (an ad blocker, offline), the browser console says so and the calls do nothing.
+- Push is not part of the plugin on the web: skip step 6's `setUpPush()` there (`if (!kIsWeb) setUpPush();`), since it uses `dart:io`. `setPushToken`, `HailbellPush.setTags`, `setMarketing`, `optOut`, `onOpen`, `clearBadge` and `setAndroidOffersChannel` do nothing; `requestPermission`, `canNotify` and `handleNotification` return false. For browser push, add `hailbell-push.js` to `web/index.html` as [the web docs](https://hailbell.com/docs#push) describe.
+- `setPaywallPlacements`, `trackScreen`, `reportBug`, `log`, `logRequest`, `shakeToReport`, `asksForNotifications` and `setTeamPhoto` do nothing. Offers still work: `onPaywall` gets the placement when an offer card is tapped in the browser.
+
+Every one of those calls is safe on the web, so the shared code above needs no `kIsWeb` checks beyond the App ID.

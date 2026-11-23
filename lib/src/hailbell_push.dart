@@ -121,7 +121,7 @@ class HailbellPush {
   /// Replies in the background are already shown by Android, so it doesn't show them twice. On iOS,
   /// Hailbell pushes come through APNs, not FCM, and the plugin shows them by itself.
   static Future<bool> handleMessage(Map<String, Object?> data, {String? title, String? body}) async {
-    if (defaultTargetPlatform != TargetPlatform.android) return isHailbell(data);
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return isHailbell(data);
     final strings = {
       for (final e in data.entries)
         if (e.value != null) e.key: e.value.toString()
