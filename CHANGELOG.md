@@ -1,3 +1,8 @@
+## 1.1.2
+
+- Reply time card. When the support AI hands a chat to your team while nobody is around, the chat shows when to expect a reply, in the customer's own time and language, with a button to turn on notifications. It goes away once the team replies, and the separate "turn on notifications" ask stays hidden while the card offers it.
+- Native SDKs: iOS 1.3.0, Android 1.3.0.
+
 ## 1.1.1
 
 - Flutter web. The plugin now runs on the web too: `Hailbell.configure` loads Hailbell's web widget (without its round chat button), and `open`, `identify` (identity token or `firebaseIdToken`), `setMetadata`, `track`, `unreadCount`, `unreadCountStream`, `onPaywall`, `darkMode`, `reset` and `deleteData` work with the same Dart code. Pass the app's Web platform App ID when `kIsWeb` is true. Push, bug report and other phone-only calls (including `log` and `logRequest`) do nothing in the browser, and `requestPermission`, `canNotify` and `handleNotification` return false, so shared code needs no checks. Desktop isn't supported.

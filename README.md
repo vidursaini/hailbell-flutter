@@ -4,6 +4,8 @@ In-app support chat and push notifications from [Hailbell](https://hailbell.com)
 
 On iOS and Android the plugin wraps Hailbell's native SDKs. Your customers get the same native chat as Swift and Kotlin apps: ticks, typing, photos, review and offer cards, an offline cache, and the chat's words in 14 languages. On Flutter web it loads Hailbell's web widget, with the same Dart API (see [Web](#web)). You answer from the Hailbell dashboard, Discord or Telegram.
 
+When the support AI hands a chat to your team while nobody is around, the chat shows a reply time card saying when to expect a reply, in the customer's own time, with a button to turn on notifications. The card arrived in 1.1.2; earlier versions show the same words as a normal message.
+
 ```dart
 import 'package:hailbell/hailbell.dart';
 
