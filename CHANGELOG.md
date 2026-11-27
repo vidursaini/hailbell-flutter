@@ -1,3 +1,8 @@
+## 1.1.3
+
+- Edited and deleted replies. When your team edits a reply the customer had already read, the chat says "Edited" under it. A reply your team deletes shows "This message was deleted" in its place, in the customer's language. Earlier versions already showed the new wording, without the label.
+- Native SDKs: iOS 1.4.0, Android 1.4.0.
+
 ## 1.1.2
 
 - Reply time card. When the support AI hands a chat to your team while nobody is around, the chat shows when to expect a reply, in the customer's own time and language, with a button to turn on notifications. It goes away once the team replies, and the separate "turn on notifications" ask stays hidden while the card offers it.
