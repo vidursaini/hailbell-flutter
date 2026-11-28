@@ -1,3 +1,8 @@
+## 1.1.4
+
+- Reply time card wording. With "Show your local time" on, the card's last line now reads "It's 2:30 AM for Maya in the United States" where it used to drop "the". German, Italian, Portuguese and Dutch show the country in brackets. On Android the country is now named in the card's language when the phone uses a language the SDK has no words for.
+- Native SDKs: iOS 1.4.1, Android 1.4.1.
+
 ## 1.1.3
 
 - Edited and deleted replies. When your team edits a reply the customer had already read, the chat says "Edited" under it. A reply your team deletes shows "This message was deleted" in its place, in the customer's language. Earlier versions already showed the new wording, without the label.

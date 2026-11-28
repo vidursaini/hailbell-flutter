@@ -316,7 +316,7 @@ Hailbell.onPaywall = (placement, purchased) async {
 };
 ```
 
-Name your offers under **Settings › Offers**. To connect purchases, add the Superwall or RevenueCat webhook from the app's **Revenue** settings in the dashboard, and send `superwallUserId` or `revenueCatUserId` with `setMetadata`.
+Name your offers under **Settings › Offers**. To connect purchases, add the Superwall or RevenueCat webhook from the app's **Revenue** settings in the dashboard, and send `superwallUserId` or `revenueCatUserId` with `setMetadata`. An iOS app with neither can connect the App Store there and send `originalTransactionId`. A website that sells through Stripe, Paddle, Lemon Squeezy, Dodo Payments, Polar, Creem, Whop or Razorpay connects it in the same place.
 
 ## 8. What's automatic
 
@@ -347,7 +347,7 @@ Add these as **Linked to the user**, **not used for tracking**, with the purpose
 | Identifiers › Device ID | The chat's install id and the push token |
 | Diagnostics › Other Diagnostic Data | App version, OS version, device model, language and time zone |
 | Usage Data › Product Interaction | `track` signals, such as which button opened the chat |
-| Purchases › Purchase History | Only if you connect the Superwall or RevenueCat webhook |
+| Purchases › Purchase History | Only if you connect purchases (Superwall, RevenueCat or the App Store) |
 
 No new usage-description strings are needed: the photo picker runs out of process, and push uses the app's existing permission prompt.
 
