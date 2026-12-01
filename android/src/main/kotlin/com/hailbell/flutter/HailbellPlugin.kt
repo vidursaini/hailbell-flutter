@@ -289,6 +289,7 @@ class HailbellPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityA
                 .putString("appId", appId).putString("baseUrl", baseUrl).apply()
             val client = Hailbell.client
             if (Hailbell.isConfigured && client != null && client.appId == appId && client.baseUrl == baseUrl) return
+            Hailbell.framework = "flutter"
             Hailbell.configure(context, appId, baseUrl)
         }
 
@@ -297,6 +298,7 @@ class HailbellPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityA
             if (Hailbell.isConfigured) return
             val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             val appId = prefs.getString("appId", null) ?: return
+            Hailbell.framework = "flutter"
             Hailbell.configure(context, appId, prefs.getString("baseUrl", null) ?: DEFAULT_BASE_URL)
         }
 

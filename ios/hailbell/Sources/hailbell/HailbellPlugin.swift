@@ -61,6 +61,7 @@ public final class HailbellPlugin: NSObject, FlutterPlugin, FlutterStreamHandler
             Self.activeChannel = channel
             // A second configure would attach the chat twice; only redo it for another App ID or server.
             if Hailbell.shared.client?.appId != appId || Hailbell.shared.client?.baseURL != baseURL {
+                Hailbell.framework = "flutter"
                 Hailbell.configure(appId: appId, baseURL: baseURL)
             }
             Self.configured = true

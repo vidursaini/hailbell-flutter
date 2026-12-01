@@ -1,3 +1,8 @@
+## 1.2.1
+
+- The inbox now shows that a customer's app is built with Flutter, next to its Hailbell SDK version, in the customer details. The package tells Hailbell with each session, and your app changes nothing.
+- Native SDKs: iOS 1.5.1, Android 1.5.1.
+
 ## 1.2.0
 
 - Android 7 (API 24) and later. The Android SDK now runs on Android 7, down from Android 8 (API 26), so set `minSdk = 24` or higher. Apps already on 26 or above change nothing. On Android 7 there are no notification channels, so the SDK skips them, and a bug report's screenshot is drawn from the app's views instead of copied from the screen. No core library desugaring needed. The React Native config plugin now raises an app's `minSdkVersion` to 24 instead of 26.
