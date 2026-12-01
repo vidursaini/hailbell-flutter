@@ -39,7 +39,7 @@ Requirements:
 | --- | --- |
 | Flutter | 3.27 or later, Dart 3.6 or later |
 | iOS | 16 or later. Swift Package Manager (Flutter's default) and CocoaPods both work. With CocoaPods, set `platform :ios, '16.0'` in `ios/Podfile`. Also set the Runner's **Minimum Deployments** to 16.0. |
-| Android | `minSdk = 26` in `android/app/build.gradle.kts`, Kotlin 2.0 or later. The plugin adds the Compose compiler itself, at the app's Kotlin version, so there's nothing else to set up in Gradle. |
+| Android | `minSdk = 24` in `android/app/build.gradle.kts`, Kotlin 2.0 or later. The plugin adds the Compose compiler itself, at the app's Kotlin version, so there's nothing else to set up in Gradle. |
 
 The plugin carries the native SDKs inside it. On Android that brings Compose, OkHttp, Coil and `lifecycle-process`, and the manifest entries (`INTERNET`, `POST_NOTIFICATIONS`, the chat activity) merge by themselves. On iOS it carries Hailbell's `PrivacyInfo.xcprivacy`. Neither side depends on Firebase: your app passes the push token and messages in (step 6).
 
@@ -373,7 +373,7 @@ Your privacy policy should mention customer support messages and name the AI pro
 ## 10. Rollout checklist
 
 - [ ] App created in the dashboard with iOS and Android platforms, bundle ID, Firebase project, accent and team photo
-- [ ] `hailbell` added; iOS 16 and `minSdk 26` set
+- [ ] `hailbell` added; iOS 16 and `minSdk 24` set
 - [ ] `HailbellSupport` with both App IDs; `configure()` in `main()`
 - [ ] Metadata: `appVersion`, `plan`, `superwallUserId` or `revenueCatUserId`
 - [ ] Offers: `setPaywallPlacements` and `onPaywall`

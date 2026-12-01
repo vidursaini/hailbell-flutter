@@ -3,7 +3,7 @@ import org.jetbrains.kotlin.gradle.plugin.getKotlinPluginVersion
 // The Hailbell Flutter plugin for Android: the native SDK (vendor/hailbell, copied from sdk/android by
 // tool/sync_native.sh) plus the Flutter glue in src/main/kotlin.
 group = "com.hailbell.flutter"
-version = "1.1.4"
+version = "1.2.0"
 
 buildscript {
     val kotlinVersion = "2.4.0"
@@ -38,7 +38,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        minSdk = 26
+        minSdk = 24
         consumerProguardFiles("consumer-rules.pro")
     }
 

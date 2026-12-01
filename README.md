@@ -29,7 +29,7 @@ Your team can edit or delete a reply after sending it (dashboard). The chat show
 
 - Flutter 3.27 or later.
 - iOS 16 or later. Swift Package Manager and CocoaPods both work.
-- Android 8 (API 26) or later, Kotlin 2.0 or later.
+- Android 7 (API 24) or later, Kotlin 2.0 or later.
 - Web: any browser the Hailbell web widget supports. Desktop (macOS, Windows, Linux) isn't supported.
 
 ## Hailbell

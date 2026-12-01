@@ -1,3 +1,9 @@
+## 1.2.0
+
+- Android 7 (API 24) and later. The Android SDK now runs on Android 7, down from Android 8 (API 26), so set `minSdk = 24` or higher. Apps already on 26 or above change nothing. On Android 7 there are no notification channels, so the SDK skips them, and a bug report's screenshot is drawn from the app's views instead of copied from the screen. No core library desugaring needed. The React Native config plugin now raises an app's `minSdkVersion` to 24 instead of 26.
+- iOS 1.5.0 has no changes; it keeps the iOS and Android SDKs on the same version number.
+- Native SDKs: iOS 1.5.0, Android 1.5.0.
+
 ## 1.1.4
 
 - Reply time card wording. With "Show your local time" on, the card's last line now reads "It's 2:30 AM for Maya in the United States" where it used to drop "the". German, Italian, Portuguese and Dutch show the country in brackets. On Android the country is now named in the card's language when the phone uses a language the SDK has no words for.
