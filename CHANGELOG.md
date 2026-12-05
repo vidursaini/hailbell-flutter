@@ -1,3 +1,9 @@
+## 1.3.0
+
+- Customers can attach a video in the chat, such as a screen recording of a bug. The phone compresses it before upload (up to 2 minutes), and your team watches it in the Hailbell inbox. Videos are kept 30 days. It turns on by itself; turning attachments off in Chat design turns videos off too. Android apps get the Media3 libraries for compression and playback (about 1 MB after R8).
+- Replying to a video quotes it as "Video".
+- Native SDKs: iOS 1.6.0, Android 1.6.0.
+
 ## 1.2.1
 
 - The inbox now shows that a customer's app is built with Flutter, next to its Hailbell SDK version, in the customer details. The package tells Hailbell with each session, and your app changes nothing.
